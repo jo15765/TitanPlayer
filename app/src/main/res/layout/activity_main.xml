@@ -1,0 +1,728 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootFrame"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:keepScreenOn="true">
+
+    <!-- Guide / Browser layer (solid obsidian surfaces — video NEVER bleeds behind grids) -->
+    <FrameLayout
+        android:id="@+id/guideOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg">
+
+        <!-- Stage 1: Left Navigation Rail (shown alone until user picks Live TV / Movies / Series) -->
+        <LinearLayout
+            android:id="@+id/navRail"
+            android:layout_width="220dp"
+            android:layout_height="match_parent"
+            android:background="@color/nav_rail"
+            android:elevation="6dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="22dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:focusable="false"
+                android:letterSpacing="0.16"
+                android:paddingHorizontal="6dp"
+                android:paddingBottom="20dp"
+                android:text="TITAN"
+                android:textColor="@color/accent"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/live"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_tv_button"
+                android:focusable="true"
+                android:gravity="start|center_vertical"
+                android:nextFocusDown="@id/movies"
+                android:nextFocusLeft="@id/live"
+                android:nextFocusRight="@id/live"
+                android:nextFocusUp="@id/live"
+                android:paddingHorizontal="16dp"
+                android:text="Live TV"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/movies"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_tv_button"
+                android:focusable="true"
+                android:gravity="start|center_vertical"
+                android:nextFocusDown="@id/series"
+                android:nextFocusLeft="@id/movies"
+                android:nextFocusRight="@id/movies"
+                android:nextFocusUp="@id/live"
+                android:paddingHorizontal="16dp"
+                android:text="Movies"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/series"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_tv_button"
+                android:focusable="true"
+                android:gravity="start|center_vertical"
+                android:nextFocusDown="@id/settings"
+                android:nextFocusLeft="@id/series"
+                android:nextFocusRight="@id/series"
+                android:nextFocusUp="@id/movies"
+                android:paddingHorizontal="16dp"
+                android:text="Series"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:focusable="false" />
+
+            <Button
+                android:id="@+id/settings"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_tv_button"
+                android:focusable="true"
+                android:gravity="start|center_vertical"
+                android:nextFocusDown="@id/refresh"
+                android:nextFocusLeft="@id/settings"
+                android:nextFocusRight="@id/settings"
+                android:nextFocusUp="@id/series"
+                android:paddingHorizontal="16dp"
+                android:text="⚙  Settings"
+                android:textAllCaps="false"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/refresh"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_tv_button"
+                android:focusable="true"
+                android:gravity="start|center_vertical"
+                android:nextFocusDown="@id/add"
+                android:nextFocusLeft="@id/refresh"
+                android:nextFocusRight="@id/refresh"
+                android:nextFocusUp="@id/settings"
+                android:paddingHorizontal="16dp"
+                android:text="Refresh"
+                android:textAllCaps="false"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/add"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_tv_button"
+                android:focusable="true"
+                android:gravity="start|center_vertical"
+                android:nextFocusDown="@id/add"
+                android:nextFocusLeft="@id/add"
+                android:nextFocusRight="@id/add"
+                android:nextFocusUp="@id/refresh"
+                android:paddingHorizontal="16dp"
+                android:text="+  Playlist"
+                android:textAllCaps="false"
+                android:textColor="@color/accent"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Rail welcome / status hint on the right when only the Left Rail is shown -->
+        <LinearLayout
+            android:id="@+id/railBackdrop"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="220dp"
+            android:focusable="false"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="40dp">
+
+            <TextView
+                android:id="@+id/railWelcomeTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:focusable="false"
+                android:text="Titan Player"
+                android:textColor="@color/text_primary"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/railWelcomeSub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:focusable="false"
+                android:text="Choose Live TV, Movies, or Series from the menu"
+                android:textColor="@color/text_secondary"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- Stage 2: Groups + Channels/Search + Dedicated Smaller Live Preview Window -->
+        <LinearLayout
+            android:id="@+id/browserPane"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/bg"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <!-- Groups / Categories Column -->
+            <LinearLayout
+                android:id="@+id/groupsPane"
+                android:layout_width="250dp"
+                android:layout_height="match_parent"
+                android:background="@color/nav_rail"
+                android:orientation="vertical"
+                android:paddingVertical="14dp">
+
+                <TextView
+                    android:id="@+id/groupsHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:focusable="false"
+                    android:letterSpacing="0.08"
+                    android:paddingHorizontal="14dp"
+                    android:paddingBottom="10dp"
+                    android:text="GROUPS"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <ListView
+                    android:id="@+id/groups"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:choiceMode="singleChoice"
+                    android:divider="@android:color/transparent"
+                    android:dividerHeight="2dp"
+                    android:drawSelectorOnTop="false"
+                    android:focusable="true"
+                    android:listSelector="@drawable/bg_list_selector"
+                    android:nextFocusDown="@id/groups"
+                    android:nextFocusLeft="@id/groups"
+                    android:nextFocusRight="@id/channels"
+                    android:nextFocusUp="@id/groups"
+                    android:paddingHorizontal="6dp" />
+            </LinearLayout>
+
+            <View
+                android:id="@+id/groupsDivider"
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="@color/stroke"
+                android:focusable="false" />
+
+            <!-- Instant Search + Channels / Movies / Series / Episodes Column -->
+            <LinearLayout
+                android:layout_width="370dp"
+                android:layout_height="match_parent"
+                android:background="@color/bg_elevated"
+                android:orientation="vertical"
+                android:paddingVertical="14dp">
+
+                <EditText
+                    android:id="@+id/searchInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_tv_input"
+                    android:hint="Search… ( / )"
+                    android:imeOptions="actionSearch|flagNoExtractUi"
+                    android:inputType="textNoSuggestions"
+                    android:nextFocusDown="@id/channels"
+                    android:nextFocusLeft="@id/groups"
+                    android:nextFocusRight="@id/searchInput"
+                    android:nextFocusUp="@id/searchInput"
+                    android:paddingHorizontal="12dp"
+                    android:singleLine="true"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:focusable="false"
+                    android:maxLines="1"
+                    android:paddingHorizontal="14dp"
+                    android:paddingBottom="8dp"
+                    android:text="Titan Player"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <ListView
+                    android:id="@+id/channels"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:choiceMode="singleChoice"
+                    android:divider="@color/stroke"
+                    android:dividerHeight="1dp"
+                    android:drawSelectorOnTop="false"
+                    android:focusable="true"
+                    android:listSelector="@drawable/bg_list_selector"
+                    android:nextFocusDown="@id/channels"
+                    android:nextFocusLeft="@id/groups"
+                    android:nextFocusRight="@id/channels"
+                    android:nextFocusUp="@id/searchInput"
+                    android:paddingHorizontal="6dp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="@color/stroke"
+                android:focusable="false" />
+
+            <!-- Right Column: Dedicated Smaller Live Preview Window + Info Card -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@color/bg"
+                android:focusable="false"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:focusable="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingBottom="10dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:focusable="false"
+                        android:letterSpacing="0.12"
+                        android:text="LIVE PREVIEW"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextClock
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:focusable="false"
+                        android:format12Hour="h:mm a"
+                        android:format24Hour="HH:mm"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Dedicated 16:9-style smaller preview frame where PlayerView snaps in Browse mode -->
+                <FrameLayout
+                    android:id="@+id/previewSlot"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:background="@drawable/bg_info_card"
+                    android:focusable="false">
+
+                    <TextView
+                        android:id="@+id/previewPlaceholder"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:padding="16dp"
+                        android:text="Hover a channel to preview\nPress OK for Fullscreen"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp" />
+                </FrameLayout>
+
+                <!-- Now Playing / EPG Info Card -->
+                <LinearLayout
+                    android:id="@+id/infoCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_info_card"
+                    android:focusable="false"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/infoTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:maxLines="2"
+                        android:text="Titan Player"
+                        android:textColor="@color/text_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/infoProgram"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:maxLines="4"
+                        android:text="Select a channel to watch"
+                        android:textColor="@color/accent"
+                        android:textSize="14sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:focusable="false" />
+
+                    <TextView
+                        android:id="@+id/infoHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:focusable="false"
+                        android:text="OK: Fullscreen  •  Long OK: ★ Favorite  •  Left: Groups / Menu"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Single PlayerView container: snaps to previewSlot in Browse mode, MATCH_PARENT in Fullscreen -->
+    <FrameLayout
+        android:id="@+id/playerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:focusable="false"
+        android:visibility="gone">
+
+        <androidx.media3.ui.PlayerView
+            android:id="@+id/player"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:descendantFocusability="blocksDescendants"
+            android:focusable="false"
+            app:resize_mode="fit"
+            app:shutter_background_color="#000000"
+            app:surface_type="texture_view" />
+    </FrameLayout>
+
+    <!-- Full-screen OSD banner (always above playerContainer) -->
+    <LinearLayout
+        android:id="@+id/osdBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_margin="28dp"
+        android:background="@drawable/bg_info_card"
+        android:focusable="false"
+        android:orientation="horizontal"
+        android:paddingHorizontal="22dp"
+        android:paddingVertical="16dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:focusable="false"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/osdTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:focusable="false"
+                android:maxLines="1"
+                android:textColor="@color/text_primary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/osdSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:focusable="false"
+                android:maxLines="1"
+                android:textColor="@color/accent"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="20dp"
+            android:focusable="false"
+            android:format12Hour="h:mm a"
+            android:format24Hour="HH:mm"
+            android:textColor="@color/text_secondary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Settings Panel Overlay (always above playerContainer) -->
+    <FrameLayout
+        android:id="@+id/settingsOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC11100E"
+        android:clickable="true"
+        android:focusable="false"
+        android:visibility="gone">
+
+        <ScrollView
+            android:layout_width="580dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_info_card"
+            android:focusable="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:focusable="false"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:focusable="false"
+                    android:letterSpacing="0.12"
+                    android:text="SETTINGS"
+                    android:textColor="@color/accent"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="14dp"
+                    android:focusable="false"
+                    android:text="Cloud Sync &amp; Playback"
+                    android:textColor="@color/text_primary"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:focusable="false"
+                    android:text="Cloud Sync Email (auto-pushes changes from web dashboard)"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <EditText
+                    android:id="@+id/setCloudEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_tv_input"
+                    android:hint="you@example.com"
+                    android:imeOptions="actionNext|flagNoExtractUi"
+                    android:inputType="textEmailAddress"
+                    android:nextFocusDown="@id/setCloudUrl"
+                    android:nextFocusLeft="@id/setCloudEmail"
+                    android:nextFocusRight="@id/setCloudEmail"
+                    android:nextFocusUp="@id/setCloudEmail"
+                    android:paddingHorizontal="12dp"
+                    android:singleLine="true"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:textSize="14sp" />
+
+                <EditText
+                    android:id="@+id/setCloudUrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_tv_input"
+                    android:hint="https://stream-me-service-api.getjohnathan.com"
+                    android:imeOptions="actionDone|flagNoExtractUi"
+                    android:inputType="textUri"
+                    android:nextFocusDown="@id/setCloudLink"
+                    android:nextFocusLeft="@id/setCloudUrl"
+                    android:nextFocusRight="@id/setCloudUrl"
+                    android:nextFocusUp="@id/setCloudEmail"
+                    android:paddingHorizontal="12dp"
+                    android:singleLine="true"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/setCloudLink"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_tv_button"
+                    android:focusable="true"
+                    android:gravity="start|center_vertical"
+                    android:nextFocusDown="@id/setBuffer"
+                    android:nextFocusLeft="@id/setCloudLink"
+                    android:nextFocusRight="@id/setCloudLink"
+                    android:nextFocusUp="@id/setCloudUrl"
+                    android:paddingHorizontal="16dp"
+                    android:text="Link Email &amp; Sync Now"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/setCloudStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="12dp"
+                    android:focusable="false"
+                    android:text="Not linked to cloud dashboard"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/setBuffer"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_tv_button"
+                    android:focusable="true"
+                    android:gravity="start|center_vertical"
+                    android:nextFocusDown="@id/setHwDecode"
+                    android:nextFocusLeft="@id/setBuffer"
+                    android:nextFocusRight="@id/setBuffer"
+                    android:nextFocusUp="@id/setCloudLink"
+                    android:paddingHorizontal="16dp"
+                    android:text="Buffer size:  Normal (1000 ms)"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+
+                <Button
+                    android:id="@+id/setHwDecode"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_tv_button"
+                    android:focusable="true"
+                    android:gravity="start|center_vertical"
+                    android:nextFocusDown="@id/setOpenLast"
+                    android:nextFocusLeft="@id/setHwDecode"
+                    android:nextFocusRight="@id/setHwDecode"
+                    android:nextFocusUp="@id/setBuffer"
+                    android:paddingHorizontal="16dp"
+                    android:text="Hardware decoding:  On"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+
+                <Button
+                    android:id="@+id/setOpenLast"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_tv_button"
+                    android:focusable="true"
+                    android:gravity="start|center_vertical"
+                    android:nextFocusDown="@id/setAddPlaylist"
+                    android:nextFocusLeft="@id/setOpenLast"
+                    android:nextFocusRight="@id/setOpenLast"
+                    android:nextFocusUp="@id/setHwDecode"
+                    android:paddingHorizontal="16dp"
+                    android:text="Turn on last channel on app start:  On"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+
+                <Button
+                    android:id="@+id/setAddPlaylist"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_tv_button"
+                    android:focusable="true"
+                    android:gravity="start|center_vertical"
+                    android:nextFocusDown="@id/setSignOut"
+                    android:nextFocusLeft="@id/setAddPlaylist"
+                    android:nextFocusRight="@id/setAddPlaylist"
+                    android:nextFocusUp="@id/setOpenLast"
+                    android:paddingHorizontal="16dp"
+                    android:text="+  Add another playlist"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="15sp" />
+
+                <Button
+                    android:id="@+id/setSignOut"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_tv_button"
+                    android:focusable="true"
+                    android:gravity="start|center_vertical"
+                    android:nextFocusDown="@id/setClose"
+                    android:nextFocusLeft="@id/setSignOut"
+                    android:nextFocusRight="@id/setSignOut"
+                    android:nextFocusUp="@id/setAddPlaylist"
+                    android:paddingHorizontal="16dp"
+                    android:text="Sign out / Clear playlists"
+                    android:textAllCaps="false"
+                    android:textColor="@color/danger"
+                    android:textSize="15sp" />
+
+                <Button
+                    android:id="@+id/setClose"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_tv_button"
+                    android:focusable="true"
+                    android:nextFocusDown="@id/setClose"
+                    android:nextFocusLeft="@id/setClose"
+                    android:nextFocusRight="@id/setClose"
+                    android:nextFocusUp="@id/setSignOut"
+                    android:text="Done"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+</FrameLayout>

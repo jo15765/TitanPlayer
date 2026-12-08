@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true"
+    android:focusable="false">
+
+    <LinearLayout
+        android:layout_width="680dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:focusable="false"
+        android:orientation="vertical"
+        android:paddingHorizontal="28dp"
+        android:paddingVertical="30dp">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:focusable="false"
+            android:letterSpacing="0.14"
+            android:text="TITAN PLAYER"
+            android:textColor="@color/accent"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/stepTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:focusable="false"
+            android:text="Add Playlist"
+            android:textColor="@color/text_primary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/stepSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:focusable="false"
+            android:text="Step 1 of 2  •  Choose your playlist type"
+            android:textColor="@color/text_secondary"
+            android:textSize="15sp" />
+
+        <!-- STEP 1: Choose Playlist Type -->
+        <LinearLayout
+            android:id="@+id/stepType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/pickXtream"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:background="@drawable/bg_tv_button"
+                android:focusable="true"
+                android:gravity="start|center_vertical"
+                android:nextFocusDown="@id/pickM3u"
+                android:nextFocusLeft="@id/pickXtream"
+                android:nextFocusRight="@id/pickXtream"
+                android:nextFocusUp="@id/pickXtream"
+                android:paddingHorizontal="20dp"
+                android:text="Xtream Codes login\nServer URL, username, and password"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/pickM3u"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_tv_button"
+                android:focusable="true"
+                android:gravity="start|center_vertical"
+                android:nextFocusDown="@id/pickStalker"
+                android:nextFocusLeft="@id/pickM3u"
+                android:nextFocusRight="@id/pickM3u"
+                android:nextFocusUp="@id/pickXtream"
+                android:paddingHorizontal="20dp"
+                android:text="M3U playlist\nPlaylist URL with optional username &amp; password"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/pickStalker"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_tv_button"
+                android:focusable="true"
+                android:gravity="start|center_vertical"
+                android:nextFocusDown="@id/pickStalker"
+                android:nextFocusLeft="@id/pickStalker"
+                android:nextFocusRight="@id/pickStalker"
+                android:nextFocusUp="@id/pickM3u"
+                android:paddingHorizontal="20dp"
+                android:text="Stalker Portal\nPortal URL, MAC address, and optional login"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- STEP 2: Credentials & Live Validation -->
+        <LinearLayout
+            android:id="@+id/stepCredentials"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/labelServer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:focusable="false"
+                android:text="Server address"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/server"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_tv_input"
+                android:hint="http://server.example.com:8080"
+                android:imeOptions="actionNext|flagNoExtractUi"
+                android:inputType="textUri"
+                android:nextFocusLeft="@id/server"
+                android:nextFocusRight="@id/server"
+                android:nextFocusUp="@id/server"
+                android:paddingHorizontal="14dp"
+                android:singleLine="true"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/labelMac"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:focusable="false"
+                android:text="MAC address"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <EditText
+                android:id="@+id/mac"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_tv_input"
+                android:hint="00:1A:79:XX:XX:XX"
+                android:imeOptions="actionNext|flagNoExtractUi"
+                android:inputType="textNoSuggestions"
+                android:nextFocusLeft="@id/mac"
+                android:nextFocusRight="@id/mac"
+                android:paddingHorizontal="14dp"
+                android:singleLine="true"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/labelUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:focusable="false"
+                android:text="Username"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/username"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_tv_input"
+                android:hint="Username"
+                android:imeOptions="actionNext|flagNoExtractUi"
+                android:inputType="textNoSuggestions"
+                android:nextFocusLeft="@id/username"
+                android:nextFocusRight="@id/username"
+                android:paddingHorizontal="14dp"
+                android:singleLine="true"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/labelPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:focusable="false"
+                android:text="Password"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/password"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_tv_input"
+                android:hint="Password"
+                android:imeOptions="actionDone|flagNoExtractUi"
+                android:inputType="textPassword"
+                android:nextFocusDown="@id/btnValidate"
+                android:nextFocusLeft="@id/password"
+                android:nextFocusRight="@id/password"
+                android:paddingHorizontal="14dp"
+                android:singleLine="true"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary" />
+
+            <!-- Progress spinner row shown while validating & loading -->
+            <LinearLayout
+                android:id="@+id/loadingRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_info_card"
+                android:focusable="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="12dp"
+                android:visibility="gone">
+
+                <ProgressBar
+                    android:id="@+id/loadingSpinner"
+                    style="?android:attr/progressBarStyle"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:focusable="false"
+                    android:indeterminate="true"
+                    android:indeterminateTint="@color/accent" />
+
+                <TextView
+                    android:id="@+id/loadingText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:focusable="false"
+                    android:text="Validating credentials &amp; loading playlist…"
+                    android:textColor="@color/accent"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnBackToType"
+                    android:layout_width="150dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@drawable/bg_tv_button"
+                    android:focusable="true"
+                    android:nextFocusDown="@id/btnBackToType"
+                    android:nextFocusLeft="@id/btnBackToType"
+                    android:nextFocusRight="@id/btnValidate"
+                    android:nextFocusUp="@id/password"
+                    android:text="Back"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="15sp" />
+
+                <Button
+                    android:id="@+id/btnValidate"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tv_button"
+                    android:focusable="true"
+                    android:nextFocusDown="@id/btnValidate"
+                    android:nextFocusLeft="@id/btnBackToType"
+                    android:nextFocusRight="@id/btnValidate"
+                    android:nextFocusUp="@id/password"
+                    android:text="Connect  →"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:focusable="false"
+            android:textColor="@color/danger"
+            android:textSize="15sp" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,28 @@
+{
+  "name": "olympus-iptv-cloud-portal",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Olympus-IPTV Hardened Cloud Sync API, TitanPlayer dashboard, and real-time TV sync",
+  "main": "server.js",
+  "engines": {
+    "node": ">=26.14.0 <27"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "worker": "node worker.js",
+    "migrate": "node migrate-local-to-pg.js",
+    "test": "node --test --test-concurrency=1 tests/"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "lru-cache": "^11.5.4",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  }
+}

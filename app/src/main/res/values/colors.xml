@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="primary">#FF6200EE</color>
-    <color name="primary_dark">#FF3700B3</color>
-    <color name="accent">#FF03DAC5</color>
-    <color name="background_dark">#FF121212</color>
-    <color name="surface_dark">#FF1E1E1E</color>
-    <color name="channel_selected">#33FFFFFF</color>
+    <!-- OlympusIPTV Color Scheme -->
+    <color name="bg">#11100E</color>
+    <color name="nav_rail">#181613</color>
+    <color name="bg_elevated">#24201A</color>
+    <color name="bg_panel">#2E281F</color>
+    <color name="stroke">#4A4033</color>
+    <color name="text_primary">#F8F4EC</color>
+    <color name="text_secondary">#CEC0AC</color>
+    <color name="accent">#E6A65C</color>
+    <color name="accent_dim">#B57C38</color>
+    <color name="focus">#F5CA8E</color>
+    <color name="danger">#E37C74</color>
+    <color name="chip">#3D3428</color>
+    <color name="badge_surface">#26211A</color>
+    <color name="black">#000000</color>
 </resources>

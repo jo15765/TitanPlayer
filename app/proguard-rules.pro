@@ -1,12 +1,11 @@
-# Add project specific ProGuard rules here.
-# By default, the flags in this file are appended to flags specified
-# in /sdk/tools/proguard/proguard-android.txt
-
-# Retrofit / Gson
--keepattributes Signature
--keepattributes *Annotation*
--dontwarn retrofit2.**
--keep class com.example.xtreamtvapp.data.** { *; }
-
-# ExoPlayer / Media3
--keep class androidx.media3.** { *; }
+# Keep Gson-serialized model classes and fields in com.titanplayer.core
+-keep class com.titanplayer.core.SourceKind { *; }
+-keep class com.titanplayer.core.SourceAccount { <fields>; <init>(); }
+-keep class com.titanplayer.core.Channel { <fields>; <init>(); }
+-keep class com.titanplayer.core.VodItem { <fields>; <init>(); }
+-keep class com.titanplayer.core.SeriesItem { <fields>; <init>(); }
+-keep class com.titanplayer.core.SeasonItem { <fields>; <init>(); }
+-keep class com.titanplayer.core.EpisodeItem { <fields>; <init>(); }
+-keep class com.titanplayer.core.GuideProgram { <fields>; <init>(); }
+-keep class com.titanplayer.core.SourceCatalog { <fields>; <init>(); }
+-keep class com.titanplayer.core.Library { <fields>; <init>(); }
